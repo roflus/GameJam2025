@@ -1,0 +1,160 @@
+[gd_scene load_steps=21 format=3 uid="uid://hlhf17ejd7ae"]
+
+[ext_resource type="Texture2D" uid="uid://bfv5aidp81xua" path="res://Sprites/fantasyrpgmonsterpack_rpgassetmegabundle_softwarebundle/2x/Desertic/Mummy_walk.png" id="1_613su"]
+[ext_resource type="Script" uid="uid://c4c8phv2fw7ga" path="res://Scripts/enemy.gd" id="1_jcvw6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcvw6"]
+atlas = ExtResource("1_613su")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1rqp"]
+atlas = ExtResource("1_613su")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubio8"]
+atlas = ExtResource("1_613su")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miwey"]
+atlas = ExtResource("1_613su")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_613su"]
+atlas = ExtResource("1_613su")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8da7"]
+atlas = ExtResource("1_613su")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haj6g"]
+atlas = ExtResource("1_613su")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0emo"]
+atlas = ExtResource("1_613su")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq087"]
+atlas = ExtResource("1_613su")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bcle"]
+atlas = ExtResource("1_613su")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beuat"]
+atlas = ExtResource("1_613su")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ubbs"]
+atlas = ExtResource("1_613su")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycxl0"]
+atlas = ExtResource("1_613su")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pko3b"]
+atlas = ExtResource("1_613su")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53ao7"]
+atlas = ExtResource("1_613su")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hxf3"]
+atlas = ExtResource("1_613su")
+region = Rect2(96, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3pdns"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcvw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1rqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubio8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miwey")
+}],
+"loop": true,
+"name": &"WalkDown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_613su")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8da7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haj6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0emo")
+}],
+"loop": true,
+"name": &"WalkLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tq087")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bcle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beuat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ubbs")
+}],
+"loop": true,
+"name": &"WalkRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycxl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pko3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53ao7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hxf3")
+}],
+"loop": true,
+"name": &"WalkUp",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_613su"]
+size = Vector2(16, 18)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_jcvw6")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3pdns")
+animation = &"WalkDown"
+autoplay = "WalkDown"
+frame_progress = 0.18646066
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_613su")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

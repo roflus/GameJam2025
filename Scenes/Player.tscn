@@ -1,9 +1,8 @@
-[gd_scene load_steps=40 format=3 uid="uid://hicamd4pngwo"]
+[gd_scene load_steps=39 format=3 uid="uid://hicamd4pngwo"]
 
 [ext_resource type="Script" uid="uid://by8hqlnhya3hw" path="res://Scripts/Player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://igpxrhvbmj3q" path="res://Sprites/Character sprites2x/Beastmaster_idle.png" id="2_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://ba7253jhh5j5b" path="res://Sprites/Character sprites2x/Beastmaster_walk.png" id="3_gntrk"]
-[ext_resource type="Script" uid="uid://cb45135nba542" path="res://Scenes/PlayerTriggerArea2D.gd" id="4_dewec"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gntrk"]
 atlas = ExtResource("2_kyqiw")
@@ -293,8 +292,9 @@ shape = SubResource("RectangleShape2D_kyqiw")
 debug_color = Color(0.1535159, 0.460186, 0.7893979, 0.41960785)
 
 [node name="Area2D" type="Area2D" parent="."]
-script = ExtResource("4_dewec")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0, 3.5)
 shape = SubResource("RectangleShape2D_gntrk")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

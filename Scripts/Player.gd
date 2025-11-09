@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+signal hit
 @export var speed = 400
 
 func get_input():
@@ -30,3 +30,16 @@ func chooseAnimation(direction):
 func _physics_process(delta):
 	get_input()
 	move_and_slide()
+
+
+#func _on_area_2d_body_entered(body: Node2D) -> void:
+	#hide() # Player disappears after being hit.
+	#hit.emit()
+	## Must be deferred as we can't change physics properties on a physics callback.
+	#$Area2D/CollisionShape2D.set_deferred("disabled", true)
+	#pass # Replace with function body.
+#
+#func start(pos):
+	#position = pos
+	#show()
+	#$CollisionShape2D.disabled = false
